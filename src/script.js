@@ -68,23 +68,12 @@ function divideArrays(arr, size) {
     return [];
   }
 
-  let tempArr = [];
-  const answer = [];
+  const result = [];
 
-  for(let i = 0; i < arr.length; i++){
-    
-    tempArr.push(arr[i])
-
-    if(tempArr.length === size){
-      answer.push(tempArr);
-      tempArr = [];
-    }
+  for(let i = 0; i < arr.length; i+=size){
+    result.push(arr.slice(i,i + size));
   }
 
-  if(tempArr.length > 0){
-    answer.push(tempArr);
-  }
-
-  return answer;
+  return result;
 }
 
