@@ -1,10 +1,9 @@
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 function getFileProtocolPath(initialFilePath, dirname) {
-    const normDirname = path.normalize(dirname)
-    const absolutePath = path.join('file:///', normDirname, initialFilePath);
-    
-    return absolutePath;
+  const absolutePath = path.resolve(dirname, initialFilePath);
+  return pathToFileURL(absolutePath).href;
 }
 
 module.exports = { getFileProtocolPath };
